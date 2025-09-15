@@ -1,0 +1,6 @@
+<div>
+  <h2>Checkout</h2>
+  <div class="small">Click to simulate checkout (clears cart items).</div>
+  <button (click)="checkout()">Checkout</button>
+  <div *ngIf="message" class="success">{{message}}</div>
+</div>

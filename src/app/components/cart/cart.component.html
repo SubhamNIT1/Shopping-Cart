@@ -1,0 +1,28 @@
+<div>
+  <h2>Cart</h2>
+  <div *ngIf="(items$ | async) as items">
+    <div *ngIf="items.length === 0">Cart is empty.</div>
+
+    <div *ngFor="let it of items">
+      <div class="card" style="margin-bottom:0.5rem">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <strong>{{it.product.name}}</strong>
+            <div class="small">₹{{it.product.price}} × {{it.quantity}} = ₹{{it.product.price * it.quantity}}</div>
+            <div class="small" *ngIf="it.savedForLater">Saved for later</div>
+          </div>
+          <div>
+            <input type="number" min="1" [value]="it.quantity" (change)="updateQty(it.product.id, $event.target.value)" style="width:60px; margin-right:0.5rem" />
+            <button (click)="remove(it.product.id)" class="secondary">Remove</button>
+            <button *ngIf="!it.savedForLater" (click)="saveForLater(it.product.id)" class="secondary">Save</button>
+            <button *ngIf="it.savedForLater" (click)="moveToCart(it.product.id)">Move to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1rem">
+      <strong>Subtotal: ₹{{ subtotal(items) }}</strong>
+    </div>
+  </div>
+</div>

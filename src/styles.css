@@ -1,0 +1,11 @@
+
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.app-header { background:#2b6cb0; color:white; padding:1rem; display:flex; justify-content:space-between; align-items:center; }
+.container { padding:1rem; }
+.grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:1rem; }
+.card { padding:1rem; border:1px solid #ddd; border-radius:8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+button { padding:0.5rem 0.75rem; border:none; border-radius:4px; cursor:pointer; background:#2b6cb0; color:white; }
+button.secondary{ background:#4a5568; }
+.error{ color:#c53030; margin:0.5rem 0; }
+.success{ color:#2f855a; margin:0.5rem 0; }
+.small{ font-size:0.9rem; color:#555; }
